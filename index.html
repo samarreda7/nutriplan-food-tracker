@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/fontawesome-free-7.1.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="./assets/media.css">
+    <title>NutriPlan - Food, Nutrition & Fitness Planner</title>
+</head>
+
+<aside id="sidebar" class="position-fixed start-0 top-0 h-100 bg-white border-end d-flex flex-column"
+    style="z-index: 1000;">
+    <!-- Header -->
+    <div class="p-4 border-bottom border-light">
+        <div class="d-flex align-items-center gap-3">
+            <div class="logo-icon rounded-3 text-white d-flex align-items-center justify-content-center"
+                style="width: 40px; height: 40px;">
+                <i class="fa-solid fa-leaf fs-5"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h1 class="fs-5 fw-bold text-dark mb-0">NutriPlan</h1>
+                <p id="note" class="text-muted mb-0">Your Wellness Journey</p>
+            </div>
+            <button class="btn btn-link text-muted p-2" id="sidebar-close-btn" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-grow-1 px-3 py-4 overflow-auto">
+        <div class="mb-4">
+            <p class="text-uppercase text-muted fw-semibold px-3 mb-3"
+                style="font-size: 0.75rem; letter-spacing: 0.05em;">
+                Main Menu
+            </p>
+            <ul class="list-unstyled">
+                <li class="mb-1">
+                    <a href="#" data-section="Meals&Recipes"
+                        class="nav-link active d-flex align-items-center gap-3 px-3 py-2 rounded text-dark text-opacity-75 text-decoration-none fw-semibold MealsRecipes">
+                        <i class="fa-solid fa-utensils" style="width: 1.25rem;"></i>
+                        <span>Meals & Recipes</span>
+                    </a>
+                </li>
+                <li class="mb-1">
+                    <a href="#" data-section="ProductScanner"
+                        class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded text-decoration-none text-dark text-opacity-75 fw-semibold ProductScanner">
+                        <i class="fa-solid fa-barcode" style="width: 1.25rem;"></i>
+                        <span>Product Scanner</span>
+                    </a>
+                </li>
+                <li class="mb-1">
+                    <a href="#" data-section="FoodLog"
+                        class="nav-link d-flex align-items-center gap-3 px-3 py-2 rounded text-decoration-none text-dark text-opacity-75 fw-semibold">
+                        <i class="fa-solid fa-clipboard-list" style="width: 1.25rem;"></i>
+                        <span>Food Log</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Footer -->
+    <div class="p-3 border-top">
+        <div class="d-flex align-items-center gap-3 px-3">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="rounded-circle"
+                style="width: 40px; height: 40px; object-fit: cover;">
+            <div class="flex-grow-1">
+                <p class="fw-semibold text-dark mb-0 small">Youssef Amir</p>
+                <p class="text-muted mb-0" style="font-size: 0.75rem;">Premium Member</p>
+            </div>
+            <i class="fa-solid fa-chevron-down text-muted small"></i>
+        </div>
+    </div>
+</aside>
+
+<body>
+    <header class="px-2 bg-white border-bottom d-flex align-items-center position-fixed top-0 w-100 ">
+        <button id="open-sidebar" class="bg-transparent border-0 text-dark">
+            <i class="fa-solid fa-bars fs-5"></i>
+        </button>
+        <div id="header-text">
+            <p id="headerTitle" class="text-dark fw-bolder my-0 fs-5">Meals & Recipes</p>
+            <p id="headerNote" class="text-muted my-0 ">Discover delicious and nutritious recipes tailored for you</p>
+        </div>
+    </header>
+
+    <!-- Meals & Recipes -->
+    <section id="Meals&Recipes" data-section="Meals&Recipes"
+        class="section overflow-x-hidden  py-4 pe-4 text-muted position-relative my-5">
+        <div class="px-3 mt-5">
+            <div class="input-group search-group py-1">
+                <span class="input-group-text border-0">
+                    <i class="fa-solid fa-search text-dark text-opacity-50"></i>
+                </span>
+                <input type="search" class="form-control searchInput border-0 py-2 rounded-3 px-2"
+                    placeholder="Search recipes by name, ingredient, or cuisine...">
+            </div>
+        </div>
+
+        <div
+            class="filtter-btn-list d-flex align-items-center column-gap-2 px-3 flex-wrap flex-md-nowrap row-gap-3 py-4 border-bottom border-opacity-25">
+            <button class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium active"
+                query-name="Cuisine">All Cuisine</button>
+            <button id="Algerian" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Algerian">Algerian</button>
+            <button id="American" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="American">American</button>
+            <button id="Argentinian" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Argentinian">Argentinian</button>
+            <button id="Australian" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Australian">Australian</button>
+            <button id="British" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="British">British</button>
+            <button id="Canadian" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Canadian">Canadian</button>
+            <button id="Chinese" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Chinese">Chinese</button>
+            <button id="Croatian" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Croatian">Croatian</button>
+            <button id="Dutch" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Dutch">Dutch</button>
+            <button id="Egyptian" class="area-filter-btn border-0 py-2 px-3 fit-content rounded-4 fw-medium"
+                query-name="Egyptian">Egyptian</button>
+
+        </div>
+
+        <div class="">
+            <div id="browseMeal" class="mt-3 px-3">
+                <p class="text-dark fs-4 fw-bolder my-0">Browse by Meal Type</p>
+                <p class="my-0">Find the perfect recipe for any time of day</p>
+            </div>
+            <div class="container-fluid p-3">
+                <div class="row g-3 mb-3">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 beef"
+                            category-name="Beef">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-drumstick-bite"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Beef</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 chicken"
+                            category-name="Chicken">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-drumstick-bite"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Chicken</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 dessert"
+                            category-name="Dessert">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-cake-candles"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Dessert</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 lamb"
+                            category-name="Lamb">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-drumstick-bite"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Lamb</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 miscellaneous"
+                            category-name="Miscellaneous">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-utensils"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Miscellaneous</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 pasta"
+                            category-name="Pasta">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-bowl-food"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Pasta</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 pork"
+                            category-name="Pork">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-bacon"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Pork</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 seafood"
+                            category-name="Seafood">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-fish"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Seafood</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 side"
+                            category-name="Side">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-bowl-rice"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Side</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 starter"
+                            category-name="Starter">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-utensils"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Starter</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 vegan"
+                            category-name="Vegan">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-leaf"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Vegan</span>
+                        </button>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <button
+                            class="category-filter-btn w-100 text-start d-flex align-items-center gap-2 py-2 category-btn rounded-3 vegetarian"
+                            category-name="Vegetarian">
+                            <span class="icon-box rounded-3 d-flex align-items-center justify-content-center">
+                                <i class="fa-solid fa-seedling"></i>
+                            </span>
+                            <span class="fw-semibold meatType-textsize">Vegetarian</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="py-2 px-3">
+            <div>
+                <p class="fs-4 fw-bolder text-dark">All Recipes</p>
+                <p id="showingText"></p>
+            </div>
+
+            <div id="gridMales" class="d-flex flex-wrap row-gap-3 align-items-stretch Bg-LightGray">
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Meal Details  -->
+    <section id="mealsDetails" class="d-none overflow-x-hidden pt-2 pe-4 text-muted position-relative mt-5">
+        <div class="mailDetails Bg-LightGray">
+            <div class="px-2 w-100 recipe-container">
+                <p class="py-2">
+                    <button id="BackToRecipes" class="text-muted border-0 bg-transparent pt-4"><i
+                            class="fa-solid fa-arrow-left-long me-1"></i> Back to Recipes</button>
+                </p>
+                <div class="mailDetailsImg w-100 position-relative rounded-4 overflow-hidden">
+                    <img id="recipeImage" src="" alt="" class="w-100 h-100 object-fit-cover rounded-4">
+                    <div class="position-absolute start-0 bottom-0 p-3 z-3">
+                        <div class="d-flex column-gap-3 text-white">
+                            <span id="recipeCategory" class="rounded-3 px-2 py-1 bg-success"></span>
+                            <span id="recipearea" class="rounded-3 px-2 py-1 bg-primary"></span>
+                        </div>
+                        <p id="recipeName" class="text-white fw-bolder fs-1"></p>
+                        <p class="d-flex text-white column-gap-3">
+                            <span> <i class="fa-regular fa-clock"></i> <span id="duration">30</span> min</span>
+                            <span> <i class="fa-solid fa-utensils"></i> <span id="servingnum"></span> servings</span>
+                            <span> <i class="fa-solid fa-fire"></i> <span id="caloriesserve">Calcultaing...</span>
+                                cal/serving</span>
+                        </p>
+                    </div>
+                </div>
+                <div class=" my-3">
+                    <button id="addToLogBtnMeal" class="btn btn-primary d-none"><i
+                            class="fa-solid fa-clipboard-list"></i> Log This Meal</button>
+                    <button id="loadingaddToLogBtnMeal" class="btn btn-outline-secondary d-block"><i
+                            class="fa-solid fa-clipboard-list"></i> Loading...</button>
+                    <div class="container">
+                        <div>
+                            <div class="row g-4">
+                                <!-- Ingredients & Instructions -->
+                                <div class="col-lg-8">
+                                    <!-- Ingredients -->
+                                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                                        <div class="card-body p-4">
+                                            <h2 class="h5 fw-bold mb-4">
+                                                <i class="fas fa-list-check text-success me-2"></i>
+                                                Ingredients
+                                                <span id="ingredientsCount"
+                                                    class="fs-6 fw-normal text-muted ms-auto float-end">16 items</span>
+                                            </h2>
+                                            <div id="ingredientsList" class="row g-3">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Instructions -->
+                                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                                        <div class="card-body p-4">
+                                            <h2 class="h5 fw-bold mb-4">
+                                                <i class="fas fa-shoe-prints text-success me-2"></i>
+                                                Instructions
+                                            </h2>
+                                            <div id="instructionsList" class="d-flex flex-column gap-3">
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Video Section -->
+                                    <div class="card border-0 shadow-sm rounded-4">
+                                        <div class="card-body p-4">
+                                            <h2 class="h5 fw-bold mb-4">
+                                                <i class="fas fa-video text-danger me-2"></i>
+                                                Video Tutorial
+                                            </h2>
+                                            <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                                                <iframe id="recipeVideo" src="" allowfullscreen></iframe>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Nutrition -->
+                                <div class="col-lg-4">
+                                    <div class="sticky-sidebar">
+                                        <div class="card border-0 shadow-sm rounded-4">
+                                            <div class="card-body p-4">
+                                                <h2 class="h5 fw-bold mb-4">
+                                                    <i class="fas fa-chart-pie text-success me-2"></i>
+                                                    Nutrition Facts
+                                                </h2>
+
+                                                <p class="small text-muted mb-3">Per serving</p>
+                                                <!-- Calories -->
+                                                <div class="nutrition-card text-center py-4 mb-4 rounded-3">
+                                                    <p class="small text-secondary mb-1">Calories per serving</p>
+                                                    <p class="display-5 fw-bold text-success mb-1"><span
+                                                            id="perservingcalories"></span></p>
+                                                    <p class="small text-muted">Total: <span id="mealcalories"></span>
+                                                        cal</p>
+                                                </div>
+                                                <!-- Nutrition -->
+                                                <div class="d-flex flex-column gap-3">
+                                                    <!-- Protein -->
+                                                    <div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center mb-2">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <div class="rounded-circle bg-success nutritionCircle">
+                                                                </div>
+                                                                <span class="text-secondary">Protein</span>
+                                                            </div>
+                                                            <span class="fw-bold"><span id="mealprotein"></span>g</span>
+                                                        </div>
+                                                        <div class="progress">
+                                                            <div class="progress-bar-protein bg-success">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Carbs -->
+                                                    <div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center mb-2">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <div class="rounded-circle bg-primary nutritionCircle">
+                                                                </div>
+                                                                <span class="text-secondary">Carbs</span>
+                                                            </div>
+                                                            <span class="fw-bold"><span id="mealcarbs"></span>g</span>
+                                                        </div>
+                                                        <div class="progress">
+                                                            <div class="progress-bar-carbs bg-primary">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Fat -->
+                                                    <div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center mb-2">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <div class="rounded-circle nutritionCircle bg-danger">
+                                                                </div>
+                                                                <span class="text-secondary">Fat</span>
+                                                            </div>
+                                                            <span class="fw-bold"><span id="mealfat"></span>g</span>
+                                                        </div>
+                                                        <div class="progress">
+                                                            <div class="progress-bar-fat bg-danger"></div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Fiber -->
+                                                    <div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center mb-2">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <div class="rounded-circle bg-warning nutritionCircle">
+                                                                </div>
+                                                                <span class="text-secondary">Fiber</span>
+                                                            </div>
+                                                            <span class="fw-bold"><span id="mealfiber"></span>g</span>
+                                                        </div>
+                                                        <div class="progress">
+                                                            <div class="progress-bar-fiber bg-warning">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- Suger -->
+                                                    <div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center mb-2">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <div class="rounded-circle bg-info nutritionCircle">
+                                                                </div>
+                                                                <span class="text-secondary">Suger</span>
+                                                            </div>
+                                                            <span class="fw-bold"><span id="mealSuger"></span>g</span>
+                                                        </div>
+                                                        <div class="progress">
+                                                            <div class="progress-bar-Suger bg-info">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- Saturated Fat -->
+                                                    <div>
+                                                        <div
+                                                            class="d-flex justify-content-between align-items-center mb-2">
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <div
+                                                                    class="rounded-circle bg-secondary nutritionCircle">
+                                                                </div>
+                                                                <span class="text-secondary">Saturated Fat</span>
+                                                            </div>
+                                                            <span class="fw-bold"><span
+                                                                    id="mealSaturatedfat"></span>g</span>
+                                                        </div>
+                                                        <div class="progress">
+                                                            <div class="progress-bar-Saturated-fat bg-secondary">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="px-3">
+                                                others
+                                                <div class="d-flex justify-content-around ">
+                                                    <p>Cholesterol: <span class="fw-bold"><span
+                                                                id="Cholesterol"></span>mg</span></p>
+                                                    <p>Sodium: <span class="fw-bold"><span id="Sodium"></span>mg</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Scanner -->
+    <section id="ProductScanner" data-section="ProductScanner" class="section overflow-x-hidden d-none mt-5 pt-5">
+        <div class="container my-4">
+            <!-- Hero Section -->
+            <div class="hero-section rounded-4 p-4 p-md-5 text-white shadow-lg">
+                <div class="d-flex align-items-center mb-3">
+                    <span class="barcode-icon fs-5 me-3"></span>
+                    <h1 class="mb-0 fw-bold fs-3">Product Search & Barcode Scanner</h1>
+                </div>
+                <p class="fs-5 mb-4">Search for packaged food products to view nutrition information</p>
+
+                <!-- Product Name Search -->
+                <div class="row g-2 mb-3">
+                    <div class=" col-9 col-md-10">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-end-0">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" class="form-control border-start-0 ps-0" id="searchProductInput"
+                                placeholder="Search by product name (e.g., Cheerios, Nutella, Coca-Cola...)">
+                        </div>
+                    </div>
+                    <div class="col-3 col-md-2">
+                        <button id="searchButton"
+                            class="btn bg-light btn-lg w-100 fw-semibold text-success">Search</button>
+                    </div>
+                </div>
+
+                <p class="text-center text-white-50 mb-3">or</p>
+
+                <!-- Barcode Search -->
+                <div class="row g-2">
+                    <div class="col-9 col-md-10">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-end-0">
+                                <span class="barcode-icon text-muted"></span>
+                            </span>
+                            <input type="text" class="form-control border-start-0 ps-0" id="LookupProductInput"
+                                placeholder="Enter barcode number (e.g., 7613034626844)">
+                        </div>
+                    </div>
+                    <div class="ccol-3 col-md-2">
+                        <button id="LookupButton" class="btn bg-warning btn-lg w-100 fw-semibold">
+                            <i class="bi bi-search me-2"></i>Lookup
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nutri-Score Filter -->
+            <div class="bg-white rounded-3 p-3 mt-4 shadow-sm">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span class="fw-semibold text-dark">Filter by Nutri-Score:</span>
+                    <div class="d-flex gap-2">
+                        <div class="nutri-badge border d-flex align-items-center justify-content-center">
+                            All</div>
+                        <div class="nutri-badge bg-success text-white d-flex align-items-center justify-content-center">
+                            A</div>
+                        <div
+                            class="nutri-badge bg-success-subtle text-success d-flex align-items-center justify-content-center">
+                            B</div>
+                        <div class="nutri-badge bg-warning text-white d-flex align-items-center justify-content-center">
+                            C</div>
+                        <div
+                            class="nutri-badge bg-warning-subtle text-warning d-flex align-items-center justify-content-center">
+                            D</div>
+                        <div class="nutri-badge bg-danger text-white d-flex align-items-center justify-content-center">E
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Browse by Category -->
+            <div class="mt-5">
+                <h2 class="h3 fw-bold mb-3">Browse by Category</h2>
+                <div class="CategoryList d-flex align-items-center flex-nowrap gap-3 overflow-x-scroll">
+                    <button filter-name="Breakfast Cereals"
+                        class="CategoryListBtn border-0 bg-warning btn-lg rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-egg-fried me-2"></i>Breakfast Cereals
+                    </button>
+                    <button filter-name="Beverages"
+                        class="CategoryListBtn border-0 bg-primary btn-lg rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-cup-straw me-2"></i>Beverages
+                    </button>
+                    <button filter-name="Snacks"
+                        class="CategoryListBtn border-0 bg-success rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-basket me-2"></i>Snacks
+                    </button>
+                    <button filter-name="Dairy Products"
+                        class="CategoryListBtn border-0 bg-info rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-droplet me-2"></i>Dairy Products
+                    </button>
+                    <button filter-name="Fruits"
+                        class="CategoryListBtn border-0 bg-danger rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-apple me-2"></i>Fruits
+                    </button>
+                    <button filter-name="Vegetables"
+                        class="CategoryListBtn border-0 bg-success rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-tree me-2"></i>Vegetables
+                    </button>
+                    <button filter-name="Bread"
+                        class="CategoryListBtn border-0 bg-warning rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-bread-slice me-2"></i>Bread
+                    </button>
+                    <button filter-name="Meats"
+                        class="CategoryListBtn border-0 bg-warning btn-lg rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-egg-fried me-2"></i>Meats
+                    </button>
+                    <button filter-name="Frozen Foods"
+                        class="CategoryListBtn border-0 bg-primary btn-lg rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-cup-straw me-2"></i>Frozen Foods
+                    </button>
+                    <button filter-name="Sauces & Condiments"
+                        class="CategoryListBtn border-0 bg-success rounded-3 px-4 py-2 fit-content text-white">
+                        <i class="bi bi-basket me-2"></i>Sauces & Condiments
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="mt-5 text-center text-muted">
+                <i class="bi bi-search fs-1 mb-3 d-block"></i>
+                <p id="ProductScannerNote" class="text-start fs-6">Search for products to see results</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4" id="products-grid">
+                <p class="me-auto w-100 py-5 text-dark h-100 d-flex justify-content-center align-items-center">No
+                    recipes found. Try a different search term. </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Food Log -->
+    <section id="FoodLog" data-section="FoodLog" class="section overflow-x-hidden d-none pt-5">
+        <div class="py-5">
+            <div class="container py-4">
+                <!-- Page Header -->
+                <div class="gradient-header rounded-4 p-4 mb-3 text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h4 fw-bold mb-1">
+                                <i class="fa-solid fa-clipboard-list me-2"></i>
+                                Daily Food Log
+                            </h1>
+                            <p class="mb-0 small opacity-75">
+                                Track and monitor your daily nutrition intake
+                            </p>
+                        </div>
+                        <div class="text-end">
+                            <p class="small mb-0 opacity-75">Today</p>
+                            <p class="fw-bold mb-0" id="foodlog-date">Monday, Jan 19</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Nutrition -->
+                <div class="p-4 mb-3">
+                    <h2 class="h6 fw-bold text-dark mb-3">
+                        <i class="fa-solid fa-fire text-warning me-2"></i>
+                        Today's Nutrition
+                    </h2>
+
+                    <!-- Progress Bars -->
+                    <div class="row g-4 mb-4">
+                        <!-- Calories -->
+                        <div class="col-6 col-lg-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-semibold">Calories</span>
+                                <span class="small text-success" id="caloriesPercent">0%</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 6px;">
+                                <div class="progress-bar progress-bar-emerald h-100" id="caloriesBar" style="width: 0%">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-success small" id="caloriesValue">0 kcal</span>
+                                <span class="text-muted small">/ <span id="caloriesGoal">2000</span> kcal</span>
+                            </div>
+                        </div>
+
+                        <!-- Protein -->
+                        <div class="col-6 col-lg-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-semibold">Protein</span>
+                                <span class="small text-primary" id="proteinPercent">0%</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 6px;">
+                                <div class="progress-bar progress-bar-blue h-100" id="proteinBar" style="width: 0%">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary small" id="proteinValue">0 g</span>
+                                <span class="text-muted small">/ <span id="proteinGoal">50</span> g</span>
+                            </div>
+                        </div>
+
+                        <!-- Carbs -->
+                        <div class="col-6 col-lg-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-semibold">Carbs</span>
+                                <span class="small text-warning" id="carbsPercent">0%</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 6px;">
+                                <div class="progress-bar progress-bar-amber h-100" id="carbsBar" style="width: 0%">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-warning small" id="carbsValue">0 g</span>
+                                <span class="text-muted small">/ <span id="carbsGoal">250</span> g</span>
+                            </div>
+                        </div>
+
+                        <!-- Fat -->
+                        <div class="col-6 col-lg-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-semibold">Fat</span>
+                                <span class="small" style="color: #a855f7;" id="fatPercent">0%</span>
+                            </div>
+                            <div class="progress mb-2" style="height: 6px;">
+                                <div class="progress-bar progress-bar-purple h-100" id="fatBar" style="width: 0%"></div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold small" style="color: #a855f7;" id="fatValue">0 g</span>
+                                <span class="text-muted small">/ <span id="fatGoal">65</span> g</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logged Items -->
+                    <div class="border-top pt-3">
+                        <h3 class="small fw-semibold mb-3">Logged Items ( <span id="totalItemsView">0</span> )</h3>
+
+                        <!-- Empty State -->
+                        <div id="foodLogTrack" class="text-center py-5">
+
+                        </div>
+                        <div id="NofoodLogTrack" class="text-center py-5 d-block">
+                            <i class="fa-solid fa-utensils text-black-50 mb-3" style="font-size: 3rem;"></i>
+                            <p class="fw-medium text-dark mb-1">No food logged today</p>
+                            <p class="text-muted small mb-4">Start tracking your nutrition by logging meals or scanning
+                                products</p>
+
+                            <div class="d-flex gap-2 justify-content-center flex-wrap">
+                                <button id="BrowseRecipes" class="btn btn-browse px-3 py-2">
+                                    <i class="fa-solid fa-plus me-2"></i>
+                                    Browse Recipes
+                                </button>
+                                <button id="ScanProduct" class="btn btn-scan px-3 py-2">
+                                    <i class="fa-solid fa-barcode me-2"></i>
+                                    Scan Product
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Overview -->
+                <div class="nutrition-card p-4 mb-3">
+                    <h2 class="h6 fw-bold text-dark mb-3">
+                        <i class="fa-solid fa-calendar-week text-primary me-2"></i>
+                        Weekly Overview
+                    </h2>
+
+                    <div id="weekoverview" class="row g-2"> </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon green">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <div class="text-muted small">Weekly Average</div>
+                                    <div class="h5 fw-bold mb-0"><span id="WeeklyAverage"></span> kcal</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon blue">
+                                    <i class="fa-solid fa-utensils"></i>
+                                </div>
+                                <div>
+                                    <div class="text-muted small">Total Items This Week</div>
+                                    <div class="h5 fw-bold mb-0"><span id="TotalItems"></span> items</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="stat-icon purple">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <div class="text-muted small">Days On Goal</div>
+                                    <div class="h5 fw-bold mb-0">0 / 7</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="productDetails"
+        class="position-fixed d-none justify-content-center align-items-center bottom-0 top-0 end-0 start-0">
+        <div class="inner-model d-flex  bg-white my-4 px-3 overflow-y-scroll py-3 rounded-4">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header border-0 pt-4 d-flex align-items-start ">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="productDetailImg border">
+                            <img id="prdDetailImg"
+                                src="https://www.bing.com/images/search?view=detailV2&ccid=amm3ZIOT&id=D789B52F463B1DBFD48DDE01D52775A43243F250&thid=OIP.amm3ZIOTM2TuVcP-wu96gwHaHa&mediaurl=https%3a%2f%2fas2.ftcdn.net%2fv2%2fjpg%2f05%2f97%2f47%2f95%2f1000_F_597479556_7bbQ7t4Z8k3xbAloHFHVdZIizWK1PdOo.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.6a69b76483933364ee55c3fec2ef7a83%3frik%3dUPJDMqR1J9UB3g%26pid%3dImgRaw%26r%3d0&exph=1000&expw=1000&q=placeholder+image&FORM=IRPRST&ck=5C77F60619D50A55944937488C8312CA&selectedIndex=6&itb=0"
+                                alt="Nutella" class="product-image w-100 h-100">
+
+                        </div>
+                        <div>
+                            <div id="prductName" class="text-muted small">Nutella, Ferrero</div>
+                            <h4 id="prductbrand" class="mb-2">Nutella</h4>
+                            <div class="text-muted">400 g</div>
+                            <div class="d-flex gap-2 mt-2 column-gap-2">
+                                <div class="d-flex align-items-center border p-2 rounded-3">
+                                    <div id="prdnutritionGrade"
+                                        class="nutri-score grade-e d-flex align-items-center justify-content-center me-2 rounded-3">
+                                        E</div>
+                                    <div>
+                                        <div class="fw-bold small">Nutri-Score</div>
+                                        <div class="text-muted small">Bad</div>
+                                    </div>
+                                </div>
+                                <div id="displayprdnovaGroup" class="d-flex align-items-center border p-2 rounded-3">
+                                    <div id="prdnovaGroup"
+                                        class="nova-badge-details d-flex align-items-center justify-content-center me-2 rounded-3">
+                                        4
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold small">NOVA</div>
+                                        <div class="text-muted small">Ultra-processed</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close-productDetails btn-close pt-4 px-2"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="modal-body py-3">
+                    <!-- Nutrition Facts -->
+                    <div class="card border-0 bg-light mb-3">
+                        <div class="card-body">
+                            <h5 class="mb-3">🥗 Nutrition Facts <span class="text-muted small">(per 100g)</span></h5>
+
+                            <div class="text-center mb-4">
+                                <div id="prdcalories" class="display-4 fw-bold">539</div>
+                                <div class="text-muted">Calories</div>
+                            </div>
+
+                            <!-- Macro bars -->
+                            <div class="row g-3 mb-3 ">
+                                <div class="col-12 col-md-6 col-lg-3">
+                                    <div class="nutrition-bar">
+                                        <div class="bar-protein h-100"></div>
+                                    </div>
+                                    <div id="prdprotein" class="fw-bold text-success"></div>
+                                    <div class="small text-muted">Protein</div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-3">
+                                    <div class="nutrition-bar ">
+                                        <div class="bar-carbs h-100"></div>
+                                    </div>
+                                    <div id="prdcarbs" class="fw-bold text-primary"></div>
+                                    <div class="small text-muted">Carbs</div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-3">
+                                    <div class="nutrition-bar">
+                                        <div class="bar-fat h-100"></div>
+                                    </div>
+                                    <div id="prdfat" class="fw-bold" style="color: #8b5cf6;"></div>
+                                    <div class="small text-muted">Fat</div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-3">
+                                    <div class="nutrition-bar">
+                                        <div class="bar-sugar h-100"></div>
+                                    </div>
+                                    <div id="prdsuger" class="fw-bold text-warning"></div>
+                                    <div class="small text-muted">Sugar</div>
+                                </div>
+                            </div>
+
+                            <!-- Additional nutrition info -->
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="fw-bold">10.6g</div>
+                                    <div class="small text-muted">Saturated Fat</div>
+                                </div>
+                                <div class="col-4">
+                                    <div id="prdfiber" class="fw-bold">0.0g</div>
+                                    <div class="small text-muted">Fiber</div>
+                                </div>
+                                <div class="col-4">
+                                    <div id="prdsodium" class="fw-bold">0.11g</div>
+                                    <div class="small text-muted">Salt</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ingredients -->
+                    <div class="mb-3 py-2" id="productDetailsIngredients">
+                        <h6 class="mb-2">📋 Ingredients</h6>
+                        <p id="prdouctingredient-text">
+                        </p>
+                    </div>
+
+                    <!-- Allergens -->
+                    <div id="Allergens" class="alert alert-danger border-0 d-none align-items-start">
+                        <span class="me-2">⚠️</span>
+                        <div>
+                            <div class="fw-bold mb-1">Allergens</div>
+                            <div id="Allergens-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="d-flex justify-content-around pb-4 border-0">
+                    <button id="addToLogBtn" type="button" class="col-md-5 col-12 btn btn-success flex-fill"
+                        style="max-width: 300px;">
+                        + Log This Food
+                    </button>
+                    <button type="button" class="col-md-5 col-12 btn btn-outline-secondary btn-close-productDetails"
+                        data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script src="./assets/bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./assets/index.js"></script>
+</body>
+
+</html>

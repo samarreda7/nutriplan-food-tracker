@@ -1,0 +1,42 @@
+@media (min-width: 576px) {
+   .inner-model {
+    width: 65%;
+  }
+}
+
+@media (min-width: 768px) {
+  .filtter-btn-list {
+    overflow-x: scroll;
+  }
+  .filtter-btn-list button {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .inner-model {
+    width: 45%;
+  }
+}
+
+@media (min-width: 1200px) {
+  #header-text {
+    transform: translateX(288px);
+    transition: all 0.4s;
+  }
+  #header-text #headerNote {
+    display: block;
+  }
+  #sidebar-close-btn {
+    display: none;
+  }
+  .section {
+    padding-left: 289px;
+    transition: all 0.4s;
+  }
+  .mailDetails {
+    padding-left: 289px;
+    transition: all 0.4s;
+
+  }
+}
